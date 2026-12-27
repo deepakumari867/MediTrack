@@ -31,7 +31,18 @@ yarn-error.*
 *.pem
 
 # local env files
-.env*.local
+.env
+.env.*
+!.env.example
+
+# temporary verification exports & logs
+.verify-web*/
+*.log
+coverage/
+
+# Windows
+Thumbs.db
+Desktop.ini
 
 # typescript
 *.tsbuildinfo

@@ -1,17 +1,24 @@
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { Link, Stack } from 'expo-router';
-import { StyleSheet } from 'react-native';
 
-import { Text, View } from '@/components/Themed';
+import { AppIcon, Button } from '@/components/ui';
+import { Colors, Radii, Spacing } from '@/constants/theme';
 
 export default function NotFoundScreen() {
   return (
     <>
-      <Stack.Screen options={{ title: 'Oops!' }} />
+      <Stack.Screen options={{ title: 'Not Found', headerShown: false }} />
       <View style={styles.container}>
-        <Text style={styles.title}>This screen doesn't exist.</Text>
-
-        <Link href="/" style={styles.link}>
-          <Text style={styles.linkText}>Go to home screen!</Text>
+        <View style={styles.iconBox}>
+          <AppIcon name="warning" size={32} color={Colors.primary} />
+        </View>
+        <Text style={styles.title}>Page not found</Text>
+        <Text style={styles.subtitle}>
+          This screen does not exist. Let&apos;s bring you back to MediTrack.
+        </Text>
+        <Link href="/(tabs)" asChild>
+          <Button title="Back to Home" onPress={() => {}} icon="home" />
         </Link>
       </View>
     </>
@@ -23,18 +30,28 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 20,
+    padding: Spacing.xl,
+    backgroundColor: Colors.background,
+    gap: Spacing.md,
+  },
+  iconBox: {
+    width: 64,
+    height: 64,
+    borderRadius: Radii.xl,
+    backgroundColor: Colors.primarySoft,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: {
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: 22,
+    fontWeight: '800',
+    color: Colors.text,
   },
-  link: {
-    marginTop: 15,
-    paddingVertical: 15,
-  },
-  linkText: {
+  subtitle: {
     fontSize: 14,
-    color: '#2e78b7',
+    color: Colors.textMuted,
+    textAlign: 'center',
+    maxWidth: 280,
+    marginBottom: Spacing.sm,
   },
 });
