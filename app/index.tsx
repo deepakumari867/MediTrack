@@ -5,3 +5,4 @@ import { SplashIntroScreen } from '@/features/auth/SplashIntroScreen';
 export default function SplashRoute() {
   return <SplashIntroScreen />;
 }
+
