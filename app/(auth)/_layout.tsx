@@ -10,6 +10,7 @@ export default function AuthLayout() {
         headerShown: false,
         contentStyle: { backgroundColor: Colors.background },
       }}>
+      <Stack.Screen name="welcome" />
       <Stack.Screen name="login" />
       <Stack.Screen name="register" />
     </Stack>

@@ -24,6 +24,11 @@ export function LoginScreen() {
     try {
       await login({ email, password });
       router.replace('/(tabs)');
+    } catch (err) {
+      Alert.alert(
+        'Sign in failed',
+        err instanceof Error ? err.message : 'Please check your email and password.'
+      );
     } finally {
       setIsSubmitting(false);
     }

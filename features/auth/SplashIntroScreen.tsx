@@ -3,6 +3,7 @@ import {
   Animated,
   Easing,
   Image,
+  Platform,
   StyleSheet,
   Text,
   useWindowDimensions,
@@ -16,6 +17,7 @@ import { useAppState } from '@/hooks/useAppState';
 
 const SPLASH_DURATION_MS = 3200;
 const SPLASH_BG = '#E8EBFA';
+const USE_NATIVE_DRIVER = Platform.OS !== 'web';
 
 const LEFT_HAND_RATIO = 645 / 315;
 const RIGHT_HAND_RATIO = 628 / 315;
@@ -23,6 +25,14 @@ const RIGHT_HAND_RATIO = 628 / 315;
 export function SplashIntroScreen() {
   const { hasCompletedOnboarding, isAuthenticated } = useAppState();
   const { width } = useWindowDimensions();
+
+  const authStateRef = useRef({ isAuthenticated, hasCompletedOnboarding });
+  useEffect(() => {
+    authStateRef.current = { isAuthenticated, hasCompletedOnboarding };
+    if (isAuthenticated) {
+      router.replace('/(tabs)');
+    }
+  }, [hasCompletedOnboarding, isAuthenticated]);
 
   // Keep stage proportions crisp on phones, tablets, and web previews
   const stageWidth = Math.min(width, 520);
@@ -62,19 +72,19 @@ export function SplashIntroScreen() {
         toValue: 1,
         duration: 420,
         easing: Easing.out(Easing.quad),
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.timing(leftHandX, {
         toValue: -stageWidth * 0.03,
         duration: 920,
         easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.timing(rightHandX, {
         toValue: stageWidth * 0.03,
         duration: 920,
         easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
     ]);
 
@@ -83,30 +93,30 @@ export function SplashIntroScreen() {
       Animated.timing(logoOpacity, {
         toValue: 1,
         duration: 420,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.spring(logoScale, {
         toValue: 1,
         friction: 6,
         tension: 58,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.spring(logoY, {
         toValue: 0,
         friction: 7,
         tension: 52,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.timing(glowOpacity, {
         toValue: 1,
         duration: 500,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.spring(glowScale, {
         toValue: 1,
         friction: 7,
         tension: 44,
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
     ]);
 
@@ -116,13 +126,13 @@ export function SplashIntroScreen() {
         toValue: 1,
         duration: 480,
         easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
       Animated.timing(textY, {
         toValue: 0,
         duration: 480,
         easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
+        useNativeDriver: USE_NATIVE_DRIVER,
       }),
     ]);
 
@@ -141,22 +151,23 @@ export function SplashIntroScreen() {
           toValue: -6,
           duration: 1100,
           easing: Easing.inOut(Easing.sin),
-          useNativeDriver: true,
+          useNativeDriver: USE_NATIVE_DRIVER,
         }),
         Animated.timing(floatAnim, {
           toValue: 0,
           duration: 1100,
           easing: Easing.inOut(Easing.sin),
-          useNativeDriver: true,
+          useNativeDriver: USE_NATIVE_DRIVER,
         }),
       ])
     );
     const floatTimer = setTimeout(() => floatLoop.start(), 1200);
 
     const navTimer = setTimeout(() => {
-      if (isAuthenticated) {
+      const current = authStateRef.current;
+      if (current.isAuthenticated) {
         router.replace('/(tabs)');
-      } else if (hasCompletedOnboarding) {
+      } else if (current.hasCompletedOnboarding) {
         router.replace('/(auth)/login');
       } else {
         router.replace('/onboarding');
@@ -175,8 +186,6 @@ export function SplashIntroScreen() {
     glowScale,
     handWidth,
     handsOpacity,
-    hasCompletedOnboarding,
-    isAuthenticated,
     leftHandX,
     logoOpacity,
     logoScale,

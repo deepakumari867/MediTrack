@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { Button, InputField } from '@/components/ui';
@@ -24,8 +24,21 @@ export function RegisterScreen() {
 
     setIsSubmitting(true);
     try {
-      await register({ fullName, email, password, confirmPassword });
-      router.replace('/(tabs)');
+      const result = await register({ fullName, email, password, confirmPassword });
+      if (result.needsEmailConfirmation) {
+        Alert.alert(
+          'Verify your email',
+          'We sent a confirmation link to your email address. Please verify it, then sign in.',
+          [{ text: 'Go to Login', onPress: () => router.replace('/(auth)/login') }]
+        );
+      } else {
+        router.replace('/(tabs)');
+      }
+    } catch (err) {
+      Alert.alert(
+        'Sign up failed',
+        err instanceof Error ? err.message : 'Could not create your account.'
+      );
     } finally {
       setIsSubmitting(false);
     }
